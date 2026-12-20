@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MONTHLY SAJIN | 월간사진팀</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display & Noto Serif KR -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Pretendard Font via jsdelivr CDN -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Noto Serif KR"', 'Georgia', 'serif'],
+                        display: ['"Playfair Display"', '"Noto Serif KR"', 'Georgia', 'serif'],
+                        sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        forest: {
+                            DEFAULT: '#112A16',
+                            light: '#183A1F',
+                            dark: '#0B1D0F',
+                        },
+                        ivory: {
+                            DEFAULT: '#F4F1EA',
+                            muted: '#A8B5A9',
+                        }
+                    },
+                    letterSpacing: {
+                        'editorial': '0.28em',
+                        'wide-sm': '0.14em',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #112A16;
+            color: #F4F1EA;
+            font-family: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        /* Editorial hairline borders */
+        .divider-section {
+            border-top: 1px solid rgba(244, 241, 234, 0.16);
+        }
+        .divider-row {
+            border-bottom: 1px solid rgba(244, 241, 234, 0.16);
+        }
+        /* Subtle hover highlight for menu rows */
+        .menu-row {
+            transition: background-color 0.25s ease;
+        }
+        .menu-row:hover {
+            background-color: rgba(244, 241, 234, 0.035);
+        }
+        .menu-row:hover .thumb-img {
+            transform: scale(1.04);
+        }
+        /* Smooth fade-in animation */
+        .fade-in {
+            animation: fadeIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-forest text-ivory selection:bg-ivory/20 selection:text-ivory">
+
+    <!-- 1. Hero Banner (Centered, generous padding) -->
+    <section class="min-h-screen flex flex-col items-center justify-center px-6 py-24 text-center fade-in">
+        <!-- Exact geometric SVG symbol matching 1000101664.jpg (NO outer circular border) -->
+        <div class="mb-10 sm:mb-12">
+            <img
+                src="1000101664.jpg"
+                alt="MONTHLY SAJIN 심볼"
+                class="mx-auto w-32 sm:w-36 md:w-44 h-auto object-contain hidden"
+                onload="this.classList.remove('hidden'); if (this.nextElementSibling) this.nextElementSibling.classList.add('hidden');"
+                onerror="this.classList.add('hidden'); if (this.nextElementSibling) this.nextElementSibling.classList.remove('hidden');"
+            />
+            <svg width="168" height="112" viewBox="0 0 240 160" fill="none" xmlns="http://www.w3.org/2000/svg" class="mx-auto w-32 sm:w-36 md:w-44 h-auto" aria-label="MONTHLY SAJIN 심볼">
+                <!-- Background mask for clean gap on the right side of the inner circle where the baseline passes through -->
+                <path d="M 120 100 L 182 100" stroke="#112A16" stroke-width="11" stroke-linecap="butt" />
+                <!-- Smaller circle: continuous on the left, clean gaps on the right intersection (y=100) -->
+                <path d="M 76 100 A 44 44 0 0 1 163.3 92.2" stroke="#F4F1EA" stroke-width="4.5" stroke-linecap="butt" />
+                <path d="M 76 100 A 44 44 0 0 0 163.3 107.8" stroke="#F4F1EA" stroke-width="4.5" stroke-linecap="butt" />
+                <!-- Large upper semicircle resting flat on the continuous horizontal baseline (y=100) -->
+                <path d="M 38 100 A 82 82 0 0 1 202 100 Z" stroke="#F4F1EA" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+        </div>
+
+        <!-- Uppercase Tracked Subtitle -->
+        <p class="font-display text-[11px] sm:text-xs md:text-sm tracking-editorial uppercase text-ivory/90 mb-5 sm:mb-6">
+            PHOTOGRAPHER COLLECTIVE
+        </p>
+
+        <!-- Large Serif Main Title -->
+        <h1 class="font-display text-4xl sm:text-6xl md:text-7xl lg:text-[5.25rem] font-normal tracking-[0.06em] text-ivory leading-none mb-9 sm:mb-10">
+            MONTHLY SAJIN
+        </h1>
+
+        <!-- 2-line Korean Tagline -->
+        <p class="font-serif text-xs sm:text-sm md:text-[15px] font-light text-ivory/90 leading-[2] mb-10 sm:mb-12 break-keep">
+            보통의 날부터 특별한 날까지,<br>
+            삶의 모든 순간을 작가의 시선으로 담아내는 프로젝트 그룹
+        </p>
+
+        <!-- Handle -->
+        <a href="#pricing-intro" class="font-serif text-xs sm:text-[13px] tracking-wide text-ivory-muted hover:text-ivory transition-colors">
+            @월간사진팀
+        </a>
+    </section>
+
+    <!-- 2. Philosophy Statement (Left-aligned inside max-w-5xl container) -->
+    <section class="max-w-5xl mx-auto px-6 sm:px-10 py-24 sm:py-36">
+        <h2 class="font-serif font-light text-ivory leading-snug mb-10 sm:mb-12 break-keep" style="font-size: clamp(2rem, 4.2vw, 3.35rem);">
+            우리는 스튜디오라는 공간이 아니라<br>
+            포토그래퍼에 집중합니다
+        </h2>
+        <div class="text-base sm:text-lg md:text-xl font-sans font-light text-ivory-muted leading-relaxed break-keep">
+            <p>
+                앞으로 1년, 한국의 다양한 공간에서<br>
+                삶의 모든 순간을 담아보려고 합니다.
+            </p>
+            <p class="mt-6">
+                " 이 사람의 사진이 좋아서 " 찾게 되는 곳.<br>
+                앞으로 더 많은 포토그래퍼의 색이<br>
+                이 곳에 모이기를 바랍니다.
+            </p>
+        </div>
+    </section>
+
+    <!-- 3. Full-width Showcase Banner Photo -->
+    <section class="w-full max-w-5xl mx-auto px-0 sm:px-6 mb-24 sm:mb-32">
+        <div class="relative w-full aspect-[16/10] sm:aspect-[16/9] overflow-hidden bg-forest-dark border border-ivory/10">
+            <img
+                src="https://i.ibb.co/KjR1RsWg/image.jpg"
+                alt="월간사진 대표 사진"
+                class="w-full h-full object-cover object-center"
+                onerror="handleBannerFallback(this)"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-forest/35 via-transparent to-forest/15 pointer-events-none"></div>
+        </div>
+    </section>
+
+    <!-- 4. Pricing Intro -->
+    <section id="pricing-intro" class="max-w-5xl mx-auto px-6 sm:px-10 pt-8 pb-10">
+        <h2 class="font-serif font-light text-ivory leading-[1.3] mb-6" style="font-size: clamp(2rem, 4vw, 3.25rem);">
+            보통의 날부터,<br>
+            특별한 날까지
+        </h2>
+        <p class="font-sans text-xs sm:text-sm font-light text-ivory-muted mb-12">
+            월별 이벤트가는 제일 하단 ‘이달의 예약 안내 보기’에서 확인해 주세요.
+        </p>
+        <div class="divider-section w-full"></div>
+    </section>
+
+    <!-- 5. Complete Pricing List (All 4 Categories & All 19 Items) -->
+    <main class="max-w-5xl mx-auto px-6 sm:px-10 pb-24 sm:pb-32">
+        <div id="menuContainer" class="space-y-16 sm:space-y-24">
+            <!-- JS renders all 4 categories and 19 items cleanly from MENU_DATA -->
+        </div>
+    </main>
+
+    <!-- 6. Inline Bottom Reservation Section & Minimalist Social Footer (NO popup, NO copyright line) -->
+    <footer class="max-w-5xl mx-auto px-6 sm:px-10 pt-4 pb-24 sm:pb-28">
+        <div class="divider-section w-full mb-16 sm:mb-24"></div>
+
+        <!-- Inline Monthly Reservation Notice Section -->
+        <div class="w-full max-w-3xl mx-auto mb-16 sm:mb-20">
+            <div class="mb-6 pb-4 divider-row">
+                <p class="font-display text-[11px] sm:text-xs tracking-editorial uppercase text-ivory-muted mb-2">MONTHLY NOTICE</p>
+                <h2 class="font-serif text-2xl sm:text-4xl font-light text-ivory tracking-wide">이달의 예약 안내</h2>
+            </div>
+
+            <div class="space-y-1.5 text-xs sm:text-sm md:text-[15px] text-ivory/85 font-sans font-light leading-relaxed mb-8 sm:mb-10 break-keep">
+                <p>이달의 월간사진 상품을 선택후 작가를 선택해주세요.</p>
+                <p>월간사진팀의 모든 촬영은 <strong class="text-ivory font-medium">100% 사전 예약제</strong>로 진행됩니다.</p>
+                <p>각 상품별 포스팅의 비밀댓글로 문의주시면 답변 드리겠습니다.</p>
+                <p>월별 이벤트가격은 아래 링크에서 확인가능합니다.</p>
+            </div>
+
+            <div class="space-y-3 sm:space-y-3.5">
+                <!-- Card 1 -->
+                <div class="border border-ivory/20 hover:border-ivory/45 bg-ivory/[0.02] p-4 sm:p-5 transition-colors flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
+                    <p class="text-xs sm:text-[13px] text-ivory/90 font-sans font-light leading-relaxed break-keep">
+                        1인프로필/2인프로필/만삭사진/가족사진<br>
+                        세미웨딩/리마인드/웨딩촬영(HALF , FULL) / 룩북
+                    </p>
+                    <!-- TODO: 예약/포스팅 링크 연결 -->
+                    <a
+                        href="#"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 border border-ivory/40 hover:border-ivory hover:bg-ivory hover:text-forest text-ivory text-xs font-serif tracking-wider transition-all duration-300 whitespace-nowrap"
+                    >
+                        <span>예약바로가기</span>
+                        <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                    </a>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="border border-ivory/20 hover:border-ivory/45 bg-ivory/[0.02] p-4 sm:p-5 transition-colors flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
+                    <p class="text-xs sm:text-[13px] text-ivory/90 font-sans font-light leading-relaxed break-keep">
+                        데이트스냅/한복스냅/홈스냅/졸업스냅/<br>
+                        일상기록스냅/우정스냅
+                    </p>
+                    <!-- TODO: 예약/포스팅 링크 연결 -->
+                    <a
+                        href="#"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 border border-ivory/40 hover:border-ivory hover:bg-ivory hover:text-forest text-ivory text-xs font-serif tracking-wider transition-all duration-300 whitespace-nowrap"
+                    >
+                        <span>예약바로가기</span>
+                        <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                    </a>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="border border-ivory/20 hover:border-ivory/45 bg-ivory/[0.02] p-4 sm:p-5 transition-colors flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
+                    <p class="text-xs sm:text-[13px] text-ivory/90 font-sans font-light leading-relaxed break-keep">
+                        본식사진/돌스냅/브라이덜스냅/행사
+                    </p>
+                    <!-- TODO: 예약/포스팅 링크 연결 -->
+                    <a
+                        href="#"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 border border-ivory/40 hover:border-ivory hover:bg-ivory hover:text-forest text-ivory text-xs font-serif tracking-wider transition-all duration-300 whitespace-nowrap"
+                    >
+                        <span>예약바로가기</span>
+                        <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Minimalist Social Links -->
+        <div class="flex flex-wrap items-center justify-center gap-6 sm:gap-10 text-xs sm:text-[13px] font-sans tracking-wide-sm text-ivory-muted">
+            <a
+                href="https://blog.naver.com/monthly_sajin"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 hover:text-ivory transition-colors"
+            >
+                <i data-lucide="book-open" class="w-4 h-4"></i>
+                <span>네이버 블로그</span>
+            </a>
+            <span class="text-ivory/25 hidden sm:inline">|</span>
+            <a
+                href="https://www.instagram.com/monthly_sajin"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 hover:text-ivory transition-colors"
+            >
+                <i data-lucide="instagram" class="w-4 h-4"></i>
+                <span>인스타그램 (@월간사진팀)</span>
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        // Complete 4 Categories & 19 Items
+        const MENU_DATA = [
+            {
+                category: '프로필 (호리존)',
+                items: [
+                    {
+                        name: '1인 프로필',
+                        duration: '90분',
+                        originals: '원본 100장',
+                        retouched: '보정본 5장',
+                        detail: '호리존 진행, 의상 2벌',
+                        price: '400,000원',
+                        img: 'https://i.ibb.co/YBVxX6G3/1.jpg'
+                    },
+                    {
+                        name: '2인 프로필',
+                        duration: '90분',
+                        originals: '원본 100장',
+                        retouched: '보정본 5장',
+                        detail: '호리존 진행, 의상 2벌',
+                        price: '500,000원',
+                        img: ''
+                    },
+                    {
+                        name: '만삭사진',
+                        duration: '90분',
+                        originals: '원본 50장',
+                        retouched: '보정본 5장',
+                        detail: '호리존 진행, 의상 1벌',
+                        price: '400,000원',
+                        img: 'https://i.ibb.co/XrnySvhy/image.jpg'
+                    },
+                    {
+                        name: '가족사진 (8인 기준)',
+                        duration: '90분',
+                        originals: '원본 50장',
+                        retouched: '보정본 5장',
+                        detail: '호리존 진행, 의상 1벌, 1인 추가 시 55,000원',
+                        price: '500,000원',
+                        img: 'https://i.ibb.co/HL98TPbj/image.jpg'
+                    }
+                ]
+            },
+            {
+                category: '보통의 날',
+                items: [
+                    {
+                        name: '데이트스냅',
+                        duration: '2시간',
+                        originals: '원본 400장',
+                        retouched: '보정본 10장',
+                        detail: '장소 1곳, 의상 2벌',
+                        price: '500,000원',
+                        img: 'https://i.ibb.co/3y7FC96t/image.png'
+                    },
+                    {
+                        name: '한복스냅',
+                        duration: '2시간',
+                        originals: '원본 400장',
+                        retouched: '보정본 10장',
+                        detail: '장소 1곳, 의상 2벌',
+                        price: '500,000원',
+                        img: 'https://i.ibb.co/q3k120t9/image.jpg'
+                    },
+                    {
+                        name: '홈스냅 (백일, 돌)',
+                        duration: '2시간',
+                        originals: '원본 300장',
+                        retouched: '보정본 10장',
+                        detail: '장소 1곳, 의상 1벌',
+                        price: '500,000원',
+                        img: 'https://i.ibb.co/27JLh9wr/image.jpg'
+                    },
+                    {
+                        name: '졸업스냅',
+                        duration: '2시간',
+                        originals: '원본 300장',
+                        retouched: '보정본 10장',
+                        detail: '장소 1곳, 의상 1벌',
+                        price: '500,000원',
+                        img: 'https://i.ibb.co/XxTpjKGb/image.png'
+                    },
+                    {
+                        name: '일상기록스냅 (1인)',
+                        duration: '2시간',
+                        originals: '원본 300장',
+                        retouched: '보정본 10장',
+                        detail: '장소 1곳, 의상 2벌',
+                        price: '400,000원',
+                        img: 'https://i.ibb.co/6czr7mT8/1.jpg'
+                    },
+                    {
+                        name: '일상기록스냅 (2인)',
+                        duration: '2시간',
+                        originals: '원본 400장',
+                        retouched: '보정본 10장',
+                        detail: '장소 1곳, 의상 2벌',
+                        price: '500,000원',
+                        img: 'https://i.ibb.co/xqRDD2ff/2.png'
+                    },
+                    {
+                        name: '우정스냅 (8인 이하)',
+                        duration: '2시간',
+                        originals: '원본 300장',
+                        retouched: '보정본 10장',
+                        detail: '장소 1곳, 의상 1벌',
+                        price: '500,000원',
+                        img: 'https://i.ibb.co/mFzK2twx/image.jpg'
+                    }
+                ]
+            },
+            {
+                category: '보통의 날 (커스텀)',
+                items: [
+                    {
+                        name: '세미웨딩 & 리마인드',
+                        duration: '2시간',
+                        originals: '원본 500장',
+                        retouched: '보정본 10장',
+                        detail: '의상 2벌, 대관료 별도',
+                        price: '500,000원',
+                        img: 'https://i.ibb.co/Nn7Xm0Fn/image.jpg'
+                    },
+                    {
+                        name: '웨딩촬영 (HALF)',
+                        duration: '4시간',
+                        originals: '원본 700장',
+                        retouched: '보정본 20장',
+                        detail: '의상 2벌, 야외 진행 불가, 대관료 별도',
+                        price: '900,000원',
+                        img: 'https://i.ibb.co/5hnYq0Mx/half.png'
+                    },
+                    {
+                        name: '웨딩촬영 (FULL)',
+                        duration: '6시간',
+                        originals: '원본 1,000장',
+                        retouched: '보정본 30장',
+                        detail: '의상 3벌, 야외 진행 가능, 대관료 별도',
+                        price: '1,300,000원',
+                        img: 'https://i.ibb.co/5XRBgK20/full.jpg'
+                    },
+                    {
+                        name: '룩북',
+                        duration: '6시간',
+                        originals: '원본 500장',
+                        retouched: '보정본 20장',
+                        detail: '10벌 기준, 대관료 별도, 미팅 후 가격 조율 가능',
+                        price: '1,000,000원',
+                        img: 'https://i.ibb.co/C5Kzp6X6/image.jpg'
+                    }
+                ]
+            },
+            {
+                category: '특별한 날',
+                items: [
+                    {
+                        name: '본식사진',
+                        duration: '행사 시간 내',
+                        originals: '원본 700장',
+                        retouched: '보정본 50장',
+                        detail: '신부대기실부터 촬영, 원판 포함, 1인 작가 촬영',
+                        price: '1,000,000원',
+                        img: 'https://i.ibb.co/Xx2YGCn4/image.jpg'
+                    },
+                    {
+                        name: '돌스냅',
+                        duration: '행사 시간 내',
+                        originals: '원본 500장',
+                        retouched: '보정본 40장',
+                        detail: '1인 작가 촬영',
+                        price: '800,000원',
+                        img: 'https://i.ibb.co/1YPw7Y9q/image.jpg'
+                    },
+                    {
+                        name: '브라이덜샤워스냅 (8인 이하)',
+                        duration: '90분',
+                        originals: '원본 200장',
+                        retouched: '보정본 10장',
+                        detail: '1인 작가 촬영',
+                        price: '600,000원',
+                        img: 'https://i.ibb.co/RkgV0wXJ/image.jpg'
+                    },
+                    {
+                        name: '행사',
+                        duration: '2시간',
+                        originals: '원본 400장',
+                        retouched: '보정본 10장',
+                        detail: '실내 기업행사 기준, 미팅 후 가격 조율 가능',
+                        price: '500,000원',
+                        img: 'https://i.ibb.co/Xk4hr2rC/image.jpg'
+                    }
+                ]
+            }
+        ];
+
+        // Clean dark-green inline SVG placeholder (prevents broken image loops)
+        function createPlaceholderDataUri(label, w, h, fontSize) {
+            const width = w || 400;
+            const height = h || 400;
+            const size = fontSize || 22;
+            const safeLabel = String(label || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+            const svg =
+                '<svg xmlns="http://www.w3.org/2000/svg" width="' + width + '" height="' + height + '" viewBox="0 0 ' + width + ' ' + height + '">' +
+                '<rect width="100%" height="100%" fill="#0B1D0F"/>' +
+                '<rect x="8" y="8" width="' + (width - 16) + '" height="' + (height - 16) + '" fill="none" stroke="rgba(244,241,234,0.16)" stroke-width="1"/>' +
+                '<text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#A8B5A9" font-family="Pretendard, sans-serif" font-size="' + size + '" font-weight="300">' + safeLabel + '</text>' +
+                '</svg>';
+            return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+        }
+
+        function handleBannerFallback(img) {
+            if (!img) return;
+            img.onerror = null;
+            img.src = createPlaceholderDataUri('월간사진 대표 사진 (대문사진_3.jpg)', 1200, 675, 28);
+        }
+
+        function handleThumbFallback(img) {
+            if (!img) return;
+            img.onerror = null;
+            const label = img.getAttribute('data-label') || img.alt || '월간사진';
+            img.src = createPlaceholderDataUri(label, 400, 400, 22);
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        // Render editorial pricing menu (4 categories, 19 items)
+        function renderMenu() {
+            const container = document.getElementById('menuContainer');
+            if (!container) return;
+
+            container.innerHTML = MENU_DATA.map((group, gIdx) => {
+                const topClass = gIdx > 0 ? 'pt-14 sm:pt-16 divider-section' : '';
+                const itemsHtml = group.items.map((item) => {
+                    const safeName = escapeHtml(item.name);
+                    const safeImg = escapeHtml(item.img);
+                    return `
+                        <article
+                            class="menu-row divider-row py-4 sm:py-5 px-1 sm:px-3 flex flex-row items-center gap-3 sm:gap-5 md:gap-6"
+                        >
+                            <!-- 1. Compact Thumbnail Left -->
+                            <div class="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 overflow-hidden bg-forest-dark shrink-0 border border-ivory/10">
+                                <img
+                                    src="${safeImg}"
+                                    alt="${safeName}"
+                                    data-label="${safeName}"
+                                    class="thumb-img w-full h-full object-cover transition-transform duration-500"
+                                    loading="lazy"
+                                    onerror="handleThumbFallback(this)"
+                                />
+                            </div>
+
+                            <!-- 2. Content Right (Title, Specs, Note & Price) -->
+                            <div class="flex-1 min-w-0 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4">
+                                <div class="min-w-0 space-y-0.5 sm:space-y-1">
+                                    <h4 class="font-serif text-sm sm:text-base font-normal text-ivory tracking-wide truncate">
+                                        ${safeName}
+                                    </h4>
+                                    <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] sm:text-xs text-ivory/90 font-sans font-light">
+                                        <span>${escapeHtml(item.duration)}</span>
+                                        <span class="text-ivory/30">|</span>
+                                        <span>${escapeHtml(item.originals)}</span>
+                                        <span class="text-ivory/30">|</span>
+                                        <span>${escapeHtml(item.retouched)}</span>
+                                    </div>
+                                    <p class="text-[11px] sm:text-xs text-ivory-muted font-sans font-light leading-snug">
+                                        ${escapeHtml(item.detail)}
+                                    </p>
+                                </div>
+
+                                <!-- 3. Price Right-aligned -->
+                                <div class="font-serif text-sm sm:text-base font-normal text-ivory tracking-wide whitespace-nowrap shrink-0 sm:text-right pt-0.5 sm:pt-0">
+                                    ${escapeHtml(item.price)}
+                                </div>
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+
+                return `
+                    <div class="${topClass}">
+                        <h3 class="font-serif text-xl sm:text-2xl font-normal text-ivory mb-6 sm:mb-8">
+                            ${escapeHtml(group.category)}
+                        </h3>
+                        <div class="border-t border-ivory/15">
+                            ${itemsHtml}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Initialize safely on window load
+        window.addEventListener('load', function () {
+            renderMenu();
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                window.lucide.createIcons();
+            }
+        });
+    </script>
+</body>
+</html>
